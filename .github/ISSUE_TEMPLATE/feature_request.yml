@@ -1,0 +1,19 @@
+name: 기능 제안 (Feature Request)
+description: 새로운 기능이나 UI/UX 개선 아이디어를 제안해 주세요.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 제안하는 기능
+      description: 어떤 기능이 필요한지 구체적으로 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 배경 및 기대 효과
+      description: 이 기능이 어떤 불편을 해결하거나 워크플로우를 개선해 주는지 알려 주세요.
+    validations:
+      required: false

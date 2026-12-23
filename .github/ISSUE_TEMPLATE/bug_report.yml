@@ -1,0 +1,35 @@
+name: 버그 리포트 (Bug Report)
+description: 앱 사용 중 발생한 오류나 비정상 동작을 제보해 주세요.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 문제 설명
+      description: 어떤 상황에서 어떤 문제가 발생했는지 설명해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 재현 방법
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 앱 버전 / Windows 버전
+      placeholder: "예: v1.0.0 / Windows 11 24H2"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 확인 사항
+      options:
+        - label: 최신 릴리즈 버전(pubg-replay-manager.exe)에서도 동일하게 발생합니다.

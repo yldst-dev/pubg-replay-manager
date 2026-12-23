@@ -1,0 +1,28 @@
+[package]
+name = "replay-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+replay-core.workspace = true
+replay-vault.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+notify.workspace = true
+sysinfo.workspace = true
+interprocess.workspace = true
+flume.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+toml.workspace = true
+walkdir.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg.workspace = true
+windows-sys.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

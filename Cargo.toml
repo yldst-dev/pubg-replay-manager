@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/replay-core",
+    "crates/replay-vault",
+    "crates/replay-daemon",
+    "apps/replay-cli",
+    "apps/replay-desktop",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[workspace.dependencies]
+replay-core = { path = "crates/replay-core" }
+replay-vault = { path = "crates/replay-vault" }
+replay-daemon = { path = "crates/replay-daemon" }
+gpui-kit = "1.1"
+tray-icon = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+base64 = "0.22"
+byteorder = "1"
+rusqlite = { version = "0.32", features = ["bundled", "chrono"] }
+blake3 = "1"
+zstd = "0.13"
+tar = "0.4"
+notify = "7"
+sysinfo = "0.33"
+interprocess = "2"
+flume = "0.11"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+toml = "0.8"
+walkdir = "2"
+tempfile = "3"
+clap = { version = "4", features = ["derive"] }
+winreg = "0.55"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
